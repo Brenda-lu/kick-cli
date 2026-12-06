@@ -22,8 +22,12 @@ npm link
 ## 命令总览
 
 ```bash
-kick c <template-name>     # 创建模板项目
-kick o <url-name>          # 打开官方链接，可加 --refresh 同步书签
+kick c <template-name>        # 创建模板项目
+kick o <url-name>             # 打开官方链接，可加 --refresh 同步书签
+kick addcpn <name> [-d dir]   # 生成 Vue3 组件
+kick add3page <name> [-d dir] # 生成 Vue3 页面（Options API）
+kick add3page_setup <name> [-d dir] # 生成 Vue3 页面（setup 语法）
+kick addstore <name> [-d dir] # 生成 Pinia store
 ```
 
 ## kick c —— 创建项目
@@ -44,11 +48,14 @@ kick c koa
 
 ### 当前可用模板
 
-| 模板名 | 说明                 |
-| ------ | -------------------- |
-| `koa`  | koa + mysql 后端模板 |
+| 模板名    | 说明                |
+| --------- | ------------------- |
+| `koa`     | koa + mysql 后端模板 |
+| `vue3-ts` | vue3 + ts 前端模板   |
 
 模板不存在时会提示可用模板列表。
+
+> 前端模板（`vue3-ts`）会跳过密钥生成和 MySQL 环境变量问答，装完依赖后用 `npm run dev` 启动；后端模板（`koa`）走完整流程，用 `npm start` 启动。
 
 ### 环境变量问答项
 
@@ -94,6 +101,27 @@ kick o --help               # 查看帮助
 3. `--refresh` 时从远端仓库拉取最新书签并写入缓存
 
 更新书签只需 push 远端仓库，**无需重新发布 CLI**。远端地址配置在 `lib/core/bookmark.js` 的 `REMOTE_URL`。
+
+## 生成命令 —— 添加组件 / 页面 / store
+
+在已有的 Vue3 项目目录下运行，用 ejs 模板生成文件。文件已存在时会报错，不会覆盖。
+
+| 命令                    | 生成内容                                                                        |
+| ----------------------- | ------------------------------------------------------------------------------- |
+| `addcpn <name>`         | `src/components/<name>.vue`（setup 语法糖）                                     |
+| `add3page <name>`       | `src/views/<小写名>/<name>.vue`（Options API）+ `src/router/<小写名>/<name>.ts` |
+| `add3page_setup <name>` | `src/views/<小写名>/<name>.vue`（setup 语法糖）+ `src/router/<小写名>/<name>.ts` |
+| `addstore <name>`       | `src/store/modules/<小写名>/index.ts` + `types.ts`（Pinia）                     |
+
+均支持 `-d, --dest <dir>` 自定义输出目录，例如：
+
+```bash
+kick addcpn NavBar -d src/components
+kick add3page_setup Home
+kick addstore favor
+```
+
+模板文件放在 `lib/template/*.ejs`，可直接修改生成的代码内容。
 
 ## 退出码
 
