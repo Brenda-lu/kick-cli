@@ -1,9 +1,10 @@
 # kick-cli 使用手册
 
-`kick-cli` 是一个基于 commander + ESM 的自研脚手架工具，提供两个命令：
+`kick-cli` 是一个基于 commander + ESM 的自研脚手架工具，提供以下能力：
 
 - `kick c`：根据模板创建项目（拉取模板 → 改项目名 → 生成密钥 → 写环境变量 → 装依赖 → 启动）
 - `kick o`：打开常用链接（官网 / 插件文档），支持远端同步书签
+- `kick add` 及 `addc` / `addp` / `addps` / `adds`：在 Vue3 项目中生成组件、页面、Pinia store
 
 ## 环境要求
 
@@ -24,10 +25,11 @@ npm link
 ```bash
 kick c [template-name]        # 创建模板项目（不带模板名则列出所有模板）
 kick o <url-name>             # 打开官方链接，可加 --refresh 同步书签
-kick addcpn <name> [-d dir]   # 生成 Vue3 组件
-kick add3page <name> [-d dir] # 生成 Vue3 页面（Options API）
-kick add3page_setup <name> [-d dir] # 生成 Vue3 页面（setup 语法）
-kick addstore <name> [-d dir] # 生成 Pinia store
+kick add                      # 列出所有 add 相关命令及使用示例
+kick addc <name> [-d dir]     # 生成 Vue3 组件
+kick addp <name> [-d dir]     # 生成 Vue3 页面（Options API）
+kick addps <name> [-d dir]    # 生成 Vue3 页面（setup 语法）
+kick adds <name> [-d dir]     # 生成 Pinia store
 ```
 
 ## kick c —— 创建项目
@@ -106,19 +108,19 @@ kick o --help               # 查看帮助
 
 在已有的 Vue3 项目目录下运行，用 ejs 模板生成文件。文件已存在时会报错，不会覆盖。
 
-| 命令                    | 生成内容                                                                        |
-| ----------------------- | ------------------------------------------------------------------------------- |
-| `addcpn <name>`         | `src/components/<name>.vue`（setup 语法糖）                                     |
-| `add3page <name>`       | `src/views/<小写名>/<name>.vue`（Options API）+ `src/router/<小写名>/<name>.ts` |
-| `add3page_setup <name>` | `src/views/<小写名>/<name>.vue`（setup 语法糖）+ `src/router/<小写名>/<name>.ts` |
-| `addstore <name>`       | `src/store/modules/<小写名>/index.ts` + `types.ts`（Pinia）                     |
+| 命令           | 生成内容                                                                        |
+| -------------- | ------------------------------------------------------------------------------- |
+| `addc <name>`  | `src/components/<name>.vue`（setup 语法糖）                                     |
+| `addp <name>`  | `src/views/<小写名>/<name>.vue`（Options API）+ `src/router/<小写名>/<name>.ts` |
+| `addps <name>` | `src/views/<小写名>/<name>.vue`（setup 语法糖）+ `src/router/<小写名>/<name>.ts` |
+| `adds <name>`  | `src/stores/modules/<小写名>/index.ts` + `types.ts`（Pinia）                    |
 
 均支持 `-d, --dest <dir>` 自定义输出目录，例如：
 
 ```bash
-kick addcpn NavBar -d src/components
-kick add3page_setup Home
-kick addstore favor
+kick addc NavBar -d src/components
+kick addps Home
+kick adds favor
 ```
 
 模板文件放在 `lib/template/*.ejs`，可直接修改生成的代码内容。
