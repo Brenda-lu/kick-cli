@@ -22,7 +22,7 @@ npm link
 ## 命令总览
 
 ```bash
-kick c <template-name>        # 创建模板项目
+kick c [template-name]        # 创建模板项目（不带模板名则列出所有模板）
 kick o <url-name>             # 打开官方链接，可加 --refresh 同步书签
 kick addcpn <name> [-d dir]   # 生成 Vue3 组件
 kick add3page <name> [-d dir] # 生成 Vue3 页面（Options API）
